@@ -20,7 +20,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
-	"block"
+
 	"github.com/ethereum/go-ethereum/cmd/evm/internal/compiler"
 
 	"github.com/urfave/cli/v2"
@@ -43,7 +43,7 @@ func compileCmd(ctx *cli.Context) error {
 	fn := ctx.Args().First()
 	src, err := os.ReadFile(fn)
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to read %s: %w", fn, err)
 	}
 
 	bin, err := compiler.Compile(fn, src, debug)

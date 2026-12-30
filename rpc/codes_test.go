@@ -28,4 +28,10 @@ func TestErrorCodeClassification(t *testing.T) {
 	if IsApplicationErrorCode(-32100) || IsApplicationErrorCode(CodeInternalError) {
 		t.Fatal("application range mismatch")
 	}
+	if ErrorCodeName(CodeMethodNotFound) != "method not found" {
+		t.Fatal("standard name")
+	}
+	if ErrorCodeName(-32001) != "application error" || ErrorCodeName(1) != "unknown error" {
+		t.Fatal("fallback names")
+	}
 }

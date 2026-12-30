@@ -40,3 +40,24 @@ func IsStandardErrorCode(code int) bool {
 func IsApplicationErrorCode(code int) bool {
 	return code <= -32000 && code >= -32099
 }
+
+// ErrorCodeName returns a short label for a JSON-RPC error code.
+func ErrorCodeName(code int) string {
+	switch code {
+	case CodeParseError:
+		return "parse error"
+	case CodeInvalidRequest:
+		return "invalid request"
+	case CodeMethodNotFound:
+		return "method not found"
+	case CodeInvalidParams:
+		return "invalid params"
+	case CodeInternalError:
+		return "internal error"
+	default:
+		if IsApplicationErrorCode(code) {
+			return "application error"
+		}
+		return "unknown error"
+	}
+}

@@ -23,7 +23,15 @@ import "github.com/ethereum/go-ethereum/params"
 // operator tooling share one documented default.
 const DefaultDialURL = params.DefaultRPCURL
 
+// DefaultAuthDialURL is the local Engine API authenticated RPC endpoint.
+const DefaultAuthDialURL = params.DefaultAuthURL
+
 // DialDefault connects a client to DefaultDialURL.
 func DialDefault() (*Client, error) {
 	return Dial(DefaultDialURL)
+}
+
+// DialAuthDefault connects a client to DefaultAuthDialURL.
+func DialAuthDefault() (*Client, error) {
+	return Dial(DefaultAuthDialURL)
 }

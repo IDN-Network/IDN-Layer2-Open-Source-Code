@@ -19,13 +19,16 @@ package params
 import "testing"
 
 func TestIDNDefaults(t *testing.T) {
-	if DefaultRPCPort != 8545 || DefaultWSPort != 8546 || DefaultP2PPort != 30303 {
+	if DefaultRPCPort != 8545 || DefaultWSPort != 8546 || DefaultP2PPort != 30303 || DefaultAuthPort != 8551 {
 		t.Fatal("unexpected default ports")
 	}
 	if DefaultRPCURL != "http://127.0.0.1:8545" {
 		t.Fatalf("unexpected DefaultRPCURL %s", DefaultRPCURL)
 	}
-	if !IsWellKnownPort(8545) || IsWellKnownPort(8547) {
+	if DefaultAuthURL != "http://127.0.0.1:8551" {
+		t.Fatalf("unexpected DefaultAuthURL %s", DefaultAuthURL)
+	}
+	if !IsWellKnownPort(8545) || !IsWellKnownPort(8551) || IsWellKnownPort(8547) {
 		t.Fatal("IsWellKnownPort mismatch")
 	}
 }

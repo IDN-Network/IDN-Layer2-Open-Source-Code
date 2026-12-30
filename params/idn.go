@@ -25,14 +25,18 @@ const (
 	DefaultWSPort = 8546
 	// DefaultP2PPort is the conventional listener port for peer traffic.
 	DefaultP2PPort = 30303
+	// DefaultAuthPort is the conventional Engine API authenticated RPC port.
+	DefaultAuthPort = 8551
 	// DefaultRPCURL is the local HTTP JSON-RPC URL used by examples and tests.
 	DefaultRPCURL = "http://127.0.0.1:8545"
+	// DefaultAuthURL is the local Engine API authenticated RPC URL.
+	DefaultAuthURL = "http://127.0.0.1:8551"
 )
 
 // IsWellKnownPort reports whether port is one of the documented IDN defaults.
 func IsWellKnownPort(port int) bool {
 	switch port {
-	case DefaultRPCPort, DefaultWSPort, DefaultP2PPort:
+	case DefaultRPCPort, DefaultWSPort, DefaultP2PPort, DefaultAuthPort:
 		return true
 	default:
 		return false

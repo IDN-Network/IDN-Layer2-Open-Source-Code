@@ -22,4 +22,7 @@ func TestDefaultDialURL(t *testing.T) {
 	if DefaultDialURL != "http://127.0.0.1:8545" {
 		t.Fatalf("unexpected DefaultDialURL %s", DefaultDialURL)
 	}
+	if DefaultAuthDialURL != "http://127.0.0.1:8551" {
+		t.Fatalf("unexpected DefaultAuthDialURL %s", DefaultAuthDialURL)
+	}
 }
